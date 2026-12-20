@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-model-eval-history"
+version = "0.1.0"
+description = "Recorded evaluations of local open-weight models over three months of one platform's agent work, with the code that turns the records into tables, run-to-run noise estimates and a re-check of the decisions they drove."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Plerity, Inc." }]
+requires-python = ">=3.11"
+keywords = ["evaluation", "benchmarks", "local-models", "open-weight", "ai-agents", "reproducibility"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/Plerity/local-model-eval-history"
+Issues = "https://github.com/Plerity/local-model-eval-history/issues"
+
+[project.scripts]
+local-model-eval-history = "local_model_eval_history.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+local_model_eval_history = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

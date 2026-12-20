@@ -1,0 +1,8 @@
+include CHANGELOG.md
+include KNOWN_ISSUES.md
+include SECURITY.md
+include data/*.csv
+include data/MANIFEST.json
+include data/SCHEMA.md
+include tests/conftest.py
+recursive-include tests/golden *.txt

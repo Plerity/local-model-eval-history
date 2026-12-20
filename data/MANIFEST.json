@@ -1,0 +1,48 @@
+{
+  "extracted_on": "2026-12-18",
+  "extracted_through": "2026-12-18T22:11:00Z",
+  "extractor_version": "1",
+  "files": {
+    "niah_probes.csv": {
+      "rows": 594,
+      "sha256": "sha256:e5378bc5d14a4ebb19ecceaab37574a23039ef9f1226a3de33283a5d78e564af"
+    },
+    "niah_runs.csv": {
+      "rows": 18,
+      "sha256": "sha256:cfe80ad60a75c013780134bbc7c4850225ad7e7b627eabcd4db1bc08fa3d6aa3"
+    },
+    "rag_weekly.csv": {
+      "rows": 12,
+      "sha256": "sha256:698f3e12a22312b3ffc53cc0862c64e915199101e570e0b8dd3f79b16c3ece04"
+    },
+    "repo_task_runs.csv": {
+      "rows": 1315,
+      "sha256": "sha256:031bfc392c3b06a3da6e99379c1b3dca680a7d7bfd1cb0ae433af15cfd180414"
+    },
+    "routing_decisions.csv": {
+      "rows": 3,
+      "sha256": "sha256:d4ab76304ee370436b3de29e203a59c67926d1b09509e2150e5203733d274a00"
+    },
+    "suite_runs.csv": {
+      "rows": 86,
+      "sha256": "sha256:1be18ea0bc735915b2b1744be3fbd3926aa18b203cc9a9c30b2a015e287cd254"
+    },
+    "suite_task_results.csv": {
+      "rows": 9116,
+      "sha256": "sha256:6cee61518625795577f46f406d1bb1d4a887a7550e1a5bb8641e88a913c72fc9"
+    },
+    "suite_tasks.csv": {
+      "rows": 106,
+      "sha256": "sha256:856f82ddef4e42ba2c8216dcecf803e3be9c30de4732652aef04a759f617a361"
+    }
+  },
+  "repo_task_checks": {
+    "holdout_and_pool_overlap": 0,
+    "holdout_tasks": 60,
+    "training_task_lists_checked": 3,
+    "training_task_lists_inside_pool": true,
+    "training_task_lists_touching_holdout": 0
+  },
+  "repo_task_newest_holdout_run_utc": "2026-12-18T22:09:44Z",
+  "suite_full_runs": 86
+}

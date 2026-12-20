@@ -1,0 +1,46 @@
+local-model-eval-history 0.1.0: replay of recorded evaluations. No model is called.
+86 full runs of a 106-task suite, 20 models, 2026-09-11 to 2026-11-09.
+
+--- 1. How did the models score? (after the 2026-10-19 harness fix)
+model                       runs  no-speed    min-max  timeouts/run
+--------------------------  ----  --------  ---------  ------------
+qwen3.8:27b                    1      96.6  96.6-96.6           0.0
+qwen3.6:35b                    2      96.5  96.2-96.8           0.0
+gpt-oss:120b                   5      95.6  94.9-96.3           0.2
+nemotron-3.5-lightning:30b     2      95.4  95.4-95.4           1.5
+qwen2.5:14b                    6      94.9  93.7-96.2           0.0
+qwen3-coder:30b               12      94.7  93.5-96.4           0.2
+gemma4:26b                     7      93.8  91.8-95.3           0.3
+qwen3:32b                      6      93.7  92.7-95.0           1.0
+(top 8 of 17; no-speed = quality and tool accuracy only; speed was measured on a shared GPU)
+(the top two rows' runs record answer post-processing, which can add text the keyword grader
+matches; no run before 2026-11-06 records it, so their lead over the rest is not established)
+
+--- 2. Is the order real?
+Run-to-run sd of one model: 1.73 points. Highest mean: qwen3.8:27b (1 run).
+5 of 16 other models cannot be told apart from it:
+  qwen3.6:35b, gpt-oss:120b, nemotron-3.5-lightning:30b, qwen2.5:14b, qwen3-coder:30b
+
+--- 3. Did the routing decisions hold up when recomputed?
+D1 2026-10-20 general-purpose tasks: 2 of 2 cited figures reproduced
+D2 2026-10-28 code generation: 5 of 5 cited figures reproduced
+D3 2026-11-06 vision model on the agent routes: no figure to match; the tables show 3 (runs of qwen3-vl:32b with the category at 0.0 (of 7))
+
+--- 4. Is the grader sound?
+No run earned full credit on: cr-01, ct-01 (all 86 runs). Tool accuracy 0.0 in every run: bsr-01, ct-04
+cr-03, runs before: full credit in 0 of 61
+cr-03, runs on the day: full credit in 2 of 8
+cr-03, runs after: full credit in 9 of 17
+
+--- 5. Held-out repository tasks (the repository's own tests grade)
+arm            scored  solved  solve rate (95% CI)  unscored
+-------------  ------  ------  -------------------  --------
+base               60       0      0.0% (0.0-6.0%)         0
+fine-tuned v1      60       2     3.3% (0.9-11.4%)         0
+fine-tuned v2      60       4     6.7% (2.6-15.9%)         0
+teacher            60      51   85.0% (73.9-91.9%)         0
+base: 39 of 60 timed out; no teacher or fine-tuned run lasted over 328 s
+unscored = every run of the task errored before it started (sandbox setup); not counted as a failure
+the teacher is a larger model: its gap to the two fine-tuned arms is size and training, not time; the tuned arms do not separate
+
+Every figure above is printed by `report`; the README lists what these records cannot show.
