@@ -1,4 +1,4 @@
-local-model-eval-history 0.1.0: replay of recorded evaluations. No model is called.
+local-model-eval-history 0.1.1: replay of recorded evaluations. No model is called.
 86 full runs of a 106-task suite, 20 models, 2026-09-11 to 2026-11-09.
 
 --- 1. How did the models score? (after the 2026-10-19 harness fix)

@@ -188,8 +188,9 @@ def test_environment_variable_selects_the_data(tmp_path):
 
 def test_package_imports_only_the_standard_library():
     code = (
-        "import sys; import local_model_eval_history.cli, local_model_eval_history.demo; "
-        "mods = {m.split('.')[0] for m in sys.modules}; "
+        # only what importing the package adds: an interpreter's own start-up hooks (Debian's sitecustomize) are not ours
+        "import sys; before = set(sys.modules); import local_model_eval_history.cli, local_model_eval_history.demo; "
+        "mods = {m.split('.')[0] for m in set(sys.modules) - before}; "
         "bad = sorted(m for m in mods if m not in sys.stdlib_module_names and m not in {'local_model_eval_history', '__main__'} and not m.startswith('_')); "
         "print(bad)"
     )

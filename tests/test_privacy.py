@@ -89,8 +89,20 @@ def test_decision_text_columns_are_short_plain_sentences(data_dir):
 
 
 def _all_text_files() -> list[Path]:
-    skip = {".git", "__pycache__", ".pytest_cache"}
-    return [p for p in ROOT.rglob("*") if p.is_file() and not (set(p.parts) & skip) and p.suffix in {".py", ".md", ".csv", ".json", ".toml", ".yml", ".txt", ""}]
+    # The repository's own files only: not a virtual environment, build output or install record made at the top of
+    # the clone (the README creates .venv there; `pip install -e` writes src/*.egg-info). Matched on the path inside the
+    # repository, so a clone under a folder named like one of these is still scanned, and so is a folder of that name
+    # anywhere below the top.
+    anywhere = {".git", "__pycache__", ".pytest_cache", ".mypy_cache"}
+    top_only = {".venv", "venv", ".tox", ".nox", "build", "dist"}
+
+    def ours(p: Path) -> bool:
+        parts = p.relative_to(ROOT).parts
+        if set(parts) & anywhere or parts[0] in top_only or parts[0].endswith(".egg-info"):
+            return False
+        return not (len(parts) > 2 and parts[0] == "src" and parts[1].endswith(".egg-info"))
+
+    return [p for p in ROOT.rglob("*") if p.is_file() and ours(p) and p.suffix in {".py", ".md", ".csv", ".json", ".toml", ".yml", ".txt", ""}]
 
 
 def test_no_home_path_address_or_key_shape_anywhere_in_the_tree():

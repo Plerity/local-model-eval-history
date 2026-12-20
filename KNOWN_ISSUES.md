@@ -1,4 +1,4 @@
-# Known issues in 0.1.0
+# Known issues in 0.1.1
 
 Defects in the recorded data and the harness that produced it, and limits of this repository. Each is also stated where
 the affected figure is printed. None is fixed, because the records are not edited to move a figure.
